@@ -1,0 +1,12 @@
+node_modules
+dist
+public/uploads
+db.json
+.env
+.env.local
+.git
+.gitignore
+.github
+Dockerfile
+docker-compose.yml
+README.md

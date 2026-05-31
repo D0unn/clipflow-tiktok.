@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: clipflow-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=clipflow
+    ports:
+      - "5435:5432"
+    volumes:
+      - clipflow-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: clipflow-backend
+    restart: unless-stopped
+    environment:
+      - PORT=3077
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/clipflow?sslmode=disable
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - clipflow-uploads:/app/public/uploads
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: clipflow-frontend
+    restart: unless-stopped
+    ports:
+      - "3088:80"
+    depends_on:
+      - backend
+
+volumes:
+  clipflow-postgres-data:
+    driver: local
+  clipflow-uploads:
+    driver: local

@@ -1,0 +1,9 @@
+{
+  "name": "ClipFlow TikTok",
+  "description": "Transformez vos vidéos longues en clips courts engagés pour TikTok. Éditez, ajoutez des sous-titres, générez des légendes IA, planifiez et gérez vos publications multi-comptes.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
